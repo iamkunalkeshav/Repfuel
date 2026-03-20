@@ -362,6 +362,21 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
 @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
 /* RESPONSIVE */
+/* ── HAMBURGER ── */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:1100;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--lime);border-radius:2px;transition:all 0.3s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Mobile drawer */
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(10,10,10,0.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:0;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
+.mobile-menu.open{opacity:1;pointer-events:all;}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;align-items:center;gap:0.3rem;width:100%;}
+.mobile-menu ul li a{display:block;padding:1rem 2rem;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:4px;color:var(--muted2);text-decoration:none;cursor:pointer;transition:color 0.2s;text-align:center;}
+.mobile-menu ul li a:hover,.mobile-menu ul li a.active{color:var(--lime);}
+.mobile-menu-cta{margin-top:2rem;background:var(--lime);color:var(--black);padding:1rem 3rem;font-weight:700;font-size:0.9rem;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;}
+
 @media(max-width:1024px){
   nav{padding:1rem 2rem;}
   .hero,.page-header,.culture-hero,.inv-hero,.benefits-hero{padding-left:2rem;padding-right:2rem;}
@@ -373,12 +388,17 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
   footer{grid-template-columns:1fr;gap:1.5rem;}
   .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center;}
 }
-@media(max-width:600px){
-  nav ul{display:none;}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{display:flex;}
   .why-grid,.menu-preview-grid,.test-grid,.values-grid,.team-grid,.ing-grid,.mkt-numbers,.rev-cards,.partner-grid,.menu-items{grid-template-columns:1fr;}
   .use-of-funds{grid-template-columns:1fr;}
   .comp-row{grid-template-columns:2fr 1fr 1fr;}
   .comp-row > *:nth-child(4),.comp-row > *:nth-child(5){display:none;}
+  .hero,.page-header,.culture-hero,.inv-hero,.benefits-hero{padding-left:1.5rem;padding-right:1.5rem;}
+  section,.why,.menu-preview,.testimonials,.menu-section,.goal-matrix,.ingredients,.scan-blend,.marketing-strategy,.manifesto,.values,.team,.community,.gym-partner,.inv-ps,.inv-market,.competition,.inv-revenue,.inv-roadmap,.inv-ask{padding-left:1.5rem;padding-right:1.5rem;}
 }
 </style>
 </head>
@@ -395,7 +415,22 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
     <li><a onclick="showPage('investor')" id="nav-investor">Investors</a></li>
   </ul>
   <button class="nav-cta" onclick="showPage('investor')">Pitch Deck</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a onclick="showPage('home');toggleMenu()" id="mnav-home">Home</a></li>
+    <li><a onclick="showPage('menu');toggleMenu()" id="mnav-menu">Menu</a></li>
+    <li><a onclick="showPage('benefits');toggleMenu()" id="mnav-benefits">Benefits</a></li>
+    <li><a onclick="showPage('culture');toggleMenu()" id="mnav-culture">Culture</a></li>
+    <li><a onclick="showPage('investor');toggleMenu()" id="mnav-investor">Investors</a></li>
+  </ul>
+  <button class="mobile-menu-cta" onclick="showPage('investor');toggleMenu()">View Pitch Deck →</button>
+</div>
 
 <!-- ══════════════════════════════════
      PAGE 1: HOME
@@ -586,7 +621,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
     <div class="footer-links">
       <h5>Contact</h5>
       <ul>
-        <li><a>hello@repfuel.in</a></li>
+        <li><a><span class="__cf_email__" data-cfemail="97fff2fbfbf8d7e5f2e7f1e2f2fbb9fef9">[email&#160;protected]</span></a></li>
         <li><a>Koramangala, Bengaluru</a></li>
         <li><a>@repfuel.blr</a></li>
       </ul>
@@ -719,7 +754,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
       <h5>Visit Us</h5>
       <ul>
         <li><a>Koramangala, Bengaluru</a></li>
-        <li><a>hello@repfuel.in</a></li>
+        <li><a><span class="__cf_email__" data-cfemail="e48c8188888ba496819482918188ca8d8a">[email&#160;protected]</span></a></li>
       </ul>
     </div>
     <div class="footer-bottom">
@@ -974,7 +1009,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
     </div>
     <div class="footer-links">
       <h5>Contact</h5>
-      <ul><li><a>hello@repfuel.in</a></li><li><a>Koramangala, Bengaluru</a></li></ul>
+      <ul><li><a><span class="__cf_email__" data-cfemail="046c6168686b44766174627161682a6d6a">[email&#160;protected]</span></a></li><li><a>Koramangala, Bengaluru</a></li></ul>
     </div>
     <div class="footer-bottom"><span>© 2024 RepFuel</span></div>
   </footer>
@@ -1114,7 +1149,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
       </div>
     </div>
     <div style="margin-top:2.5rem;">
-      <a href="mailto:partner@repfuel.in" class="btn-primary">Become a Partner</a>
+      <a href="/cdn-cgi/l/email-protection#93e3f2e1e7fdf6e1d3e1f6e3f5e6f6ffbdfafd" class="btn-primary">Become a Partner</a>
     </div>
   </section>
 
@@ -1134,7 +1169,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
     </div>
     <div class="footer-links">
       <h5>Contact</h5>
-      <ul><li><a>hello@repfuel.in</a></li><li><a>partner@repfuel.in</a></li><li><a>Koramangala, Bengaluru</a></li></ul>
+      <ul><li><a><span class="__cf_email__" data-cfemail="48202d242427083a2d382e3d2d24662126">[email&#160;protected]</span></a></li><li><a><span class="__cf_email__" data-cfemail="03736271776d6671437166736576666f2d6a6d">[email&#160;protected]</span></a></li><li><a>Koramangala, Bengaluru</a></li></ul>
     </div>
     <div class="footer-bottom"><span>© 2024 RepFuel</span><span>Built on <span>Real Ingredients</span></span></div>
   </footer>
@@ -1321,7 +1356,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
         <div class="fund-box"><div class="fund-pct">25%</div><div class="fund-desc">Marketing, influencer campaigns, Scan & Blend tech build</div></div>
       </div>
       <button class="btn-primary" onclick="window.location.href='mailto:founder@repfuel.in'">Schedule a Meeting →</button>
-      <div class="contact-info">founder@repfuel.in · <a href="#">repfuel.in</a> · Koramangala, Bengaluru</div>
+      <div class="contact-info"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c9afa6bca7adacbb89bbacb9afbcaca5e7a0a7">[email&#160;protected]</a> · <a href="#">repfuel.in</a> · Koramangala, Bengaluru</div>
     </div>
   </section>
 
@@ -1341,7 +1376,7 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
     </div>
     <div class="footer-links">
       <h5>Investor Contact</h5>
-      <ul><li><a>founder@repfuel.in</a></li><li><a>Koramangala, Bengaluru</a></li></ul>
+      <ul><li><a><span class="__cf_email__" data-cfemail="4620293328222334063423362033232a682f28">[email&#160;protected]</span></a></li><li><a>Koramangala, Bengaluru</a></li></ul>
     </div>
     <div class="footer-bottom"><span>© 2024 RepFuel · Seed Round Open</span></div>
   </footer>
@@ -1349,28 +1384,37 @@ footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-te
 
 <script>
 function showPage(name) {
-  // Hide all pages
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  // Show target
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  document.getElementById('nav-' + name)?.classList.add('active');
+  var dl = document.getElementById('nav-' + name);
+  var ml = document.getElementById('mnav-' + name);
+  if (dl) dl.classList.add('active');
+  if (ml) ml.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  // Trigger reveal animations
   setTimeout(initReveal, 100);
 }
 
+function toggleMenu() {
+  var menu = document.getElementById('mobileMenu');
+  var btn  = document.getElementById('hamburger');
+  var open = menu.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
 function initReveal() {
-  const reveals = document.querySelectorAll('.page.active .reveal');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
+  var reveals = document.querySelectorAll('.page.active .reveal');
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
       if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
     });
   }, { threshold: 0.1 });
-  reveals.forEach(r => { r.classList.remove('visible'); obs.observe(r); });
+  reveals.forEach(function(r) { r.classList.remove('visible'); obs.observe(r); });
 }
 
-// Init on load
+var mHome = document.getElementById('mnav-home');
+if (mHome) mHome.classList.add('active');
 initReveal();
 </script>
 </body>
