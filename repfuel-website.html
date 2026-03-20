@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepFuel — Performance Nutrition Bar · Bengaluru</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lime: #c8f53e;
+  --lime-dark: #a8d820;
+  --lime-glow: rgba(200,245,62,0.15);
+  --black: #0a0a0a;
+  --dark: #111111;
+  --card: #161616;
+  --card2: #1a1a1a;
+  --border: #222222;
+  --border2: #2a2a2a;
+  --text: #e8e8e8;
+  --muted: #777777;
+  --muted2: #aaaaaa;
+  --white: #ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 4rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--lime);cursor:pointer;}
+.logo span{color:var(--white);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links li a{display:block;padding:0.5rem 1.2rem;text-decoration:none;color:var(--muted);font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;cursor:pointer;border-radius:2px;}
+.nav-links li a:hover,.nav-links li a.active{color:var(--lime);}
+.nav-links li a.active{background:rgba(200,245,62,0.08);}
+.nav-cta{background:var(--lime);color:var(--black);padding:0.55rem 1.4rem;border-radius:2px;font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;}
+.nav-cta:hover{background:var(--lime-dark);transform:translateY(-1px);}
+
+/* ── UTILITY ── */
+.section-tag{font-size:0.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--lime);margin-bottom:0.8rem;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);line-height:1;letter-spacing:1px;}
+.section-title .accent{color:var(--lime);}
+.reveal{opacity:0;transform:translateY(24px);transition:all 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.btn-primary{background:var(--lime);color:var(--black);padding:0.9rem 2.2rem;font-weight:700;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-primary:hover{background:var(--lime-dark);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--text);padding:0.9rem 2.2rem;font-weight:600;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border2);cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime);}
+
+/* ════════════════════════════════
+   PAGE 1 — HOME
+════════════════════════════════ */
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:9rem 4rem 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 68% 48%,rgba(200,245,62,0.08) 0%,transparent 65%),radial-gradient(ellipse 35% 40% at 15% 85%,rgba(200,245,62,0.04) 0%,transparent 55%);}
+.hero-grain{position:absolute;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px 200px;}
+.hero-grid{position:absolute;inset:0;opacity:0.035;background-image:linear-gradient(var(--lime) 1px,transparent 1px),linear-gradient(90deg,var(--lime) 1px,transparent 1px);background-size:55px 55px;}
+.hero-content{position:relative;max-width:680px;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.6rem;background:rgba(200,245,62,0.1);border:1px solid rgba(200,245,62,0.25);color:var(--lime);font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;padding:0.45rem 1.1rem;margin-bottom:2rem;border-radius:2px;animation:fadeUp 0.5s ease both;}
+.hero-badge span{width:6px;height:6px;background:var(--lime);border-radius:50%;animation:pulse 2s infinite;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,10vw,9rem);line-height:0.9;letter-spacing:2px;animation:fadeUp 0.5s 0.1s ease both;}
+.hero h1 .accent{color:var(--lime);}
+.hero-sub{margin:2rem 0 2.5rem;font-size:1.15rem;line-height:1.75;color:var(--muted2);max-width:500px;animation:fadeUp 0.5s 0.2s ease both;}
+.hero-sub strong{color:var(--white);font-weight:600;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.5s 0.3s ease both;}
+.hero-right{position:absolute;right:4rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.5rem;animation:fadeLeft 0.7s 0.4s ease both;}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:1.5rem 2rem;border-radius:4px;border-left:3px solid var(--lime);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--lime);line-height:1;}
+.stat-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:0.3rem;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--lime);padding:0.9rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-block;animation:marquee 28s linear infinite;}
+.marquee-item{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--black);padding:0 2.5rem;}
+.marquee-sep{color:rgba(0,0,0,0.3);}
+
+/* WHY REPFUEL */
+.why{padding:6rem 4rem;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.why-card{background:var(--card);border:1px solid var(--border);padding:2.5rem 2rem;border-radius:4px;position:relative;overflow:hidden;transition:all 0.3s;}
+.why-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,245,62,0.04) 0%,transparent 60%);opacity:0;transition:opacity 0.3s;}
+.why-card:hover{transform:translateY(-5px);border-color:rgba(200,245,62,0.25);}
+.why-card:hover::after{opacity:1;}
+.why-icon{font-size:2.5rem;margin-bottom:1.5rem;}
+.why-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:0.7rem;}
+.why-card p{font-size:0.92rem;color:var(--muted);line-height:1.7;}
+
+/* FEATURED MENU PREVIEW */
+.menu-preview{padding:6rem 4rem;background:var(--dark);}
+.menu-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.5rem;}
+.menu-prev-card{background:var(--card2);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.menu-prev-card:hover{transform:translateY(-4px);border-color:rgba(200,245,62,0.3);}
+.menu-prev-top{padding:2rem 1.5rem 1.5rem;text-align:center;}
+.menu-prev-emoji{font-size:3rem;margin-bottom:1rem;}
+.menu-prev-tag{display:inline-block;background:rgba(200,245,62,0.1);border:1px solid rgba(200,245,62,0.2);color:var(--lime);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px;margin-bottom:0.8rem;}
+.menu-prev-card h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);}
+.menu-prev-bottom{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.menu-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--lime);}
+.menu-kcal{font-size:0.75rem;color:var(--muted);letter-spacing:1px;}
+.menu-cta-wrap{text-align:center;margin-top:3rem;}
+
+/* TESTIMONIALS */
+.testimonials{padding:6rem 4rem;}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.test-card{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:4px;}
+.test-stars{color:var(--lime);font-size:0.9rem;letter-spacing:2px;margin-bottom:1rem;}
+.test-card blockquote{font-size:0.95rem;color:var(--muted2);line-height:1.75;font-style:italic;margin-bottom:1.5rem;}
+.test-author{display:flex;align-items:center;gap:1rem;}
+.test-avatar{width:38px;height:38px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--black);}
+.test-name{font-size:0.85rem;font-weight:600;color:var(--white);}
+.test-role{font-size:0.75rem;color:var(--muted);margin-top:0.1rem;}
+
+/* ════════════════════════════════
+   PAGE 2 — MENU
+════════════════════════════════ */
+.page-header{padding:10rem 4rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.page-header-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 80% 50%,rgba(200,245,62,0.06) 0%,transparent 65%);}
+.page-header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7rem);line-height:0.9;letter-spacing:2px;position:relative;}
+.page-header p{font-size:1.1rem;color:var(--muted2);margin-top:1.2rem;max-width:520px;line-height:1.7;position:relative;}
+
+.menu-section{padding:5rem 4rem;}
+.menu-section+.menu-section{padding-top:0;}
+.menu-section-title{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--white);margin-bottom:0.4rem;display:flex;align-items:center;gap:1rem;}
+.menu-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.menu-section-sub{font-size:0.9rem;color:var(--muted);margin-bottom:2rem;}
+.menu-items{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.menu-item{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.8rem;transition:all 0.25s;position:relative;overflow:hidden;}
+.menu-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.menu-item:hover{border-color:rgba(200,245,62,0.2);transform:translateY(-3px);}
+.menu-item:hover::before{transform:scaleX(1);}
+.item-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.8rem;}
+.item-name{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);}
+.item-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--lime);}
+.item-desc{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+.item-macros{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.macro-pill{background:rgba(200,245,62,0.07);border:1px solid rgba(200,245,62,0.15);color:var(--lime);font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px;}
+.bestseller{position:absolute;top:1rem;right:1rem;background:var(--lime);color:var(--black);font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:2px;font-weight:700;}
+
+/* ════════════════════════════════
+   PAGE 3 — BENEFITS / MARKETING
+════════════════════════════════ */
+.benefits-hero{padding:10rem 4rem 6rem;position:relative;overflow:hidden;}
+.benefits-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 30% 50%,rgba(200,245,62,0.07) 0%,transparent 60%);}
+.benefits-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;}
+.benefits-intro-text h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,7vw,6rem);line-height:0.92;letter-spacing:1px;}
+.benefits-intro-text p{font-size:1.05rem;color:var(--muted2);line-height:1.8;margin-top:1.5rem;}
+.science-pills{display:flex;flex-direction:column;gap:1rem;}
+.sci-pill{background:var(--card);border:1px solid var(--border);padding:1.5rem;border-radius:4px;display:flex;align-items:center;gap:1.2rem;transition:all 0.25s;}
+.sci-pill:hover{border-color:rgba(200,245,62,0.3);transform:translateX(4px);}
+.sci-icon{font-size:2rem;flex-shrink:0;}
+.sci-pill h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:0.95rem;color:var(--white);}
+.sci-pill p{font-size:0.82rem;color:var(--muted);margin-top:0.2rem;line-height:1.5;}
+
+/* GOAL MATRIX */
+.goal-matrix{padding:5rem 4rem;background:var(--dark);}
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.goal-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all 0.3s;}
+.goal-card:hover{transform:translateY(-4px);border-color:rgba(200,245,62,0.25);}
+.goal-top{padding:2rem;border-bottom:1px solid var(--border);}
+.goal-emoji{font-size:2.5rem;margin-bottom:1rem;}
+.goal-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:0.4rem;}
+.goal-card .goal-desc{font-size:0.88rem;color:var(--muted);line-height:1.6;}
+.goal-drinks{padding:1.5rem 2rem;}
+.goal-drinks p{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:0.8rem;}
+.drink-tag{display:inline-block;background:rgba(200,245,62,0.07);border:1px solid rgba(200,245,62,0.15);color:var(--muted2);font-size:0.8rem;padding:0.3rem 0.7rem;border-radius:2px;margin:0.2rem 0.2rem 0 0;}
+
+/* INGREDIENT STORIES */
+.ingredients{padding:5rem 4rem;}
+.ing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.5rem;}
+.ing-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2rem 1.5rem;text-align:center;transition:all 0.3s;}
+.ing-card:hover{border-color:rgba(200,245,62,0.25);transform:translateY(-3px);}
+.ing-emoji{font-size:2.8rem;margin-bottom:1rem;}
+.ing-card h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:0.6rem;}
+.ing-card p{font-size:0.82rem;color:var(--muted);line-height:1.55;}
+.ing-benefit{display:inline-block;margin-top:0.8rem;background:rgba(200,245,62,0.08);border:1px solid rgba(200,245,62,0.2);color:var(--lime);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px;}
+
+/* SCAN & BLEND FEATURE */
+.scan-blend{padding:5rem 4rem;background:var(--dark);}
+.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3.5rem;}
+.scan-text h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:1px;margin-bottom:1.5rem;}
+.scan-text p{font-size:1rem;color:var(--muted2);line-height:1.8;margin-bottom:2rem;}
+.scan-steps{display:flex;flex-direction:column;gap:1rem;}
+.scan-step{display:flex;align-items:flex-start;gap:1.2rem;}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--lime);line-height:1;flex-shrink:0;width:2.5rem;}
+.step-text h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:0.3rem;}
+.step-text p{font-size:0.85rem;color:var(--muted);line-height:1.5;}
+.scan-visual{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:2.5rem;text-align:center;}
+.phone-mockup{background:var(--card2);border:2px solid var(--border2);border-radius:20px;padding:2rem 1.5rem;display:inline-block;max-width:240px;text-align:left;}
+.phone-notch{width:80px;height:6px;background:var(--border2);border-radius:3px;margin:0 auto 1.5rem;}
+.phone-app-header{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--lime);margin-bottom:1.2rem;}
+.phone-goal-select{margin-bottom:1rem;}
+.phone-goal-select p{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+.phone-btn{display:block;background:rgba(200,245,62,0.1);border:1px solid rgba(200,245,62,0.25);color:var(--lime);font-size:0.75rem;letter-spacing:1px;padding:0.5rem 0.8rem;border-radius:4px;margin-bottom:0.4rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;}
+.phone-btn.selected{background:var(--lime);color:var(--black);}
+.phone-result{background:rgba(200,245,62,0.05);border:1px solid rgba(200,245,62,0.2);border-radius:6px;padding:0.8rem;margin-top:1rem;}
+.phone-result-label{font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:0.4rem;}
+.phone-result-shake{font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:700;color:var(--white);}
+.phone-result-macros{font-size:0.65rem;color:var(--muted);margin-top:0.3rem;}
+
+/* MARKETING STRATEGY */
+.marketing-strategy{padding:5rem 4rem;}
+.mkt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3.5rem;}
+.mkt-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:all 0.25s;}
+.mkt-card:hover{border-color:rgba(200,245,62,0.25);background:var(--card2);}
+.mkt-card-icon{font-size:2.2rem;flex-shrink:0;}
+.mkt-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:0.5rem;}
+.mkt-card p{font-size:0.88rem;color:var(--muted);line-height:1.65;}
+.mkt-tag{display:inline-block;margin-top:0.8rem;background:rgba(200,245,62,0.08);border:1px solid rgba(200,245,62,0.2);color:var(--lime);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px;}
+
+/* ════════════════════════════════
+   PAGE 4 — CULTURE / ABOUT
+════════════════════════════════ */
+.culture-hero{min-height:60vh;padding:10rem 4rem 6rem;position:relative;overflow:hidden;display:flex;align-items:center;}
+.culture-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(200,245,62,0.05) 0%,transparent 70%);}
+.culture-hero-content{position:relative;text-align:center;max-width:780px;margin:0 auto;}
+.culture-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,7rem);line-height:0.92;letter-spacing:2px;}
+.culture-hero p{font-size:1.15rem;color:var(--muted2);margin-top:1.5rem;line-height:1.8;max-width:560px;margin-left:auto;margin-right:auto;}
+
+/* MANIFESTO */
+.manifesto{padding:6rem 4rem;background:var(--dark);}
+.manifesto-inner{max-width:820px;margin:0 auto;text-align:center;}
+.manifesto-inner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);color:var(--lime);margin-bottom:2.5rem;letter-spacing:2px;}
+.manifesto-text p{font-size:1.2rem;line-height:2;color:var(--muted2);margin-bottom:1.5rem;}
+.manifesto-text p strong{color:var(--white);font-weight:600;}
+.manifesto-divider{width:60px;height:3px;background:var(--lime);margin:2rem auto;}
+
+/* VALUES */
+.values{padding:6rem 4rem;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.value-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2.5rem 2rem;text-align:center;transition:all 0.3s;}
+.value-card:hover{transform:translateY(-5px);border-color:rgba(200,245,62,0.25);}
+.value-symbol{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(200,245,62,0.15);line-height:1;margin-bottom:0.5rem;}
+.value-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:0.8rem;}
+.value-card p{font-size:0.9rem;color:var(--muted);line-height:1.7;}
+
+/* TEAM */
+.team{padding:6rem 4rem;background:var(--dark);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2rem;transition:all 0.3s;}
+.team-card:hover{border-color:rgba(200,245,62,0.25);transform:translateY(-4px);}
+.team-avatar{width:70px;height:70px;border-radius:4px;background:linear-gradient(135deg,rgba(200,245,62,0.2),rgba(200,245,62,0.05));border:1px solid rgba(200,245,62,0.2);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--lime);margin-bottom:1.2rem;}
+.team-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:0.2rem;}
+.team-role{font-size:0.75rem;color:var(--lime);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem;}
+.team-card p{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+
+/* COMMUNITY */
+.community{padding:6rem 4rem;}
+.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:4rem;}
+.community-text p{font-size:1.05rem;color:var(--muted2);line-height:1.8;margin-bottom:1.5rem;}
+.community-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.comm-stat{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--lime);padding:1.5rem;border-radius:0 4px 4px 0;}
+.comm-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--lime);line-height:1;}
+.comm-label{font-size:0.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:0.3rem;}
+
+/* GYM PARTNER */
+.gym-partner{padding:6rem 4rem;background:var(--dark);}
+.partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem;}
+.partner-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.8rem;transition:all 0.25s;}
+.partner-card:hover{border-color:rgba(200,245,62,0.25);}
+.partner-card h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:0.5rem;}
+.partner-card p{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+.partner-icon{font-size:2rem;margin-bottom:1rem;}
+
+/* ════════════════════════════════
+   PAGE 5 — INVESTOR
+════════════════════════════════ */
+.inv-hero{padding:10rem 4rem 6rem;position:relative;overflow:hidden;}
+.inv-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 70% 40%,rgba(200,245,62,0.07) 0%,transparent 65%);}
+.inv-hero-content{position:relative;}
+.inv-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7.5rem);line-height:0.9;letter-spacing:2px;}
+.inv-hero p{font-size:1.1rem;color:var(--muted2);line-height:1.8;max-width:560px;margin-top:1.5rem;}
+
+/* PROBLEM/SOLUTION */
+.inv-ps{padding:5rem 4rem;background:var(--dark);}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3.5rem;}
+.ps-block{background:var(--card);border:1px solid var(--border);padding:2.5rem;border-radius:4px;}
+.ps-block h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.ps-block h3.prob{color:#ff6b6b;}
+.ps-block h3.sol{color:var(--lime);}
+.ps-list{display:flex;flex-direction:column;gap:0.8rem;}
+.ps-item{display:flex;align-items:flex-start;gap:0.8rem;font-size:0.9rem;color:var(--muted2);line-height:1.5;}
+.ps-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:0.45rem;}
+.ps-dot.red{background:#ff6b6b;}
+.ps-dot.green{background:var(--lime);}
+
+/* MARKET */
+.inv-market{padding:5rem 4rem;}
+.mkt-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.5rem;}
+.mkt-box{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:4px;text-align:center;transition:all 0.25s;}
+.mkt-box:hover{border-color:rgba(200,245,62,0.25);transform:translateY(-3px);}
+.mkt-big{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--lime);line-height:1;}
+.mkt-sm{font-size:0.75rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:0.4rem;}
+
+/* COMPETITION */
+.competition{padding:5rem 4rem;background:var(--dark);}
+.comp-table{margin-top:3rem;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.comp-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:1rem 1.5rem;border-bottom:1px solid var(--border);align-items:center;font-size:0.88rem;}
+.comp-row:last-child{border-bottom:none;}
+.comp-header{background:var(--card2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.comp-row.us{background:rgba(200,245,62,0.04);border-left:3px solid var(--lime);}
+.comp-name{font-weight:600;color:var(--white);}
+.comp-name.us-name{color:var(--lime);}
+.comp-yes{color:var(--lime);}
+.comp-no{color:#ff6b6b;}
+
+/* REVENUE */
+.inv-revenue{padding:5rem 4rem;}
+.rev-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem;}
+.rev-c{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:4px;text-align:center;transition:all 0.25s;}
+.rev-c:hover{transform:translateY(-4px);border-color:var(--lime);}
+.rev-c .icon{font-size:2.2rem;margin-bottom:1rem;}
+.rev-c h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.8rem;}
+.rev-c p{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+.rev-c .margin{margin-top:1.2rem;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--lime);}
+.rev-c .margin-label{font-size:0.65rem;color:var(--muted);letter-spacing:1px;}
+
+/* ROADMAP */
+.inv-roadmap{padding:5rem 4rem;background:var(--dark);}
+.timeline{margin-top:4rem;position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;padding-left:2.5rem;padding-bottom:3rem;}
+.tl-item::before{content:'';position:absolute;left:-2.45rem;top:0.3rem;width:14px;height:14px;border-radius:50%;background:var(--lime);border:3px solid var(--black);box-shadow:0 0 0 3px var(--lime);}
+.tl-phase{font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--lime);margin-bottom:0.4rem;}
+.tl-item h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.8rem;}
+.tl-item ul{list-style:none;display:flex;flex-direction:column;gap:0.4rem;}
+.tl-item ul li{font-size:0.88rem;color:var(--muted);padding-left:1rem;position:relative;}
+.tl-item ul li::before{content:'→';position:absolute;left:0;color:var(--lime);}
+
+/* ASK */
+.inv-ask{padding:6rem 4rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#0f1a04 0%,#0a0a0a 50%,#0a1208 100%);}
+.inv-ask::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 50%,rgba(200,245,62,0.06) 0%,transparent 70%);}
+.ask-inner{position:relative;text-align:center;max-width:720px;margin:0 auto;}
+.ask-amount{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,8rem);color:var(--lime);line-height:1;margin:1.5rem 0 0.5rem;}
+.ask-equity{font-size:0.95rem;color:var(--muted);letter-spacing:2px;margin-bottom:3rem;}
+.use-of-funds{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.5rem 0;}
+.fund-box{background:rgba(200,245,62,0.05);border:1px solid rgba(200,245,62,0.15);padding:1.5rem;border-radius:4px;text-align:left;}
+.fund-pct{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--lime);}
+.fund-desc{font-size:0.82rem;color:var(--muted);line-height:1.5;margin-top:0.3rem;}
+.contact-info{margin-top:2.5rem;font-size:0.9rem;color:var(--muted);}
+.contact-info a{color:var(--lime);text-decoration:none;}
+
+/* ── FOOTER ── */
+footer{padding:3rem 4rem;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;align-items:start;}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:3px;color:var(--lime);}
+.footer-brand .logo span{color:var(--white);}
+.footer-brand p{font-size:0.82rem;color:var(--muted);margin-top:0.5rem;line-height:1.6;}
+.footer-links h5{font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+.footer-links ul li a{font-size:0.88rem;color:var(--muted2);text-decoration:none;transition:color 0.2s;cursor:pointer;}
+.footer-links ul li a:hover{color:var(--lime);}
+.footer-bottom{grid-column:1/-1;border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--muted);}
+.footer-bottom span{color:var(--lime);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:translateX(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:1rem 2rem;}
+  .hero,.page-header,.culture-hero,.inv-hero,.benefits-hero{padding-left:2rem;padding-right:2rem;}
+  section,.why,.menu-preview,.testimonials,.menu-section,.goal-matrix,.ingredients,.scan-blend,.marketing-strategy,.manifesto,.values,.team,.community,.gym-partner,.inv-ps,.inv-market,.competition,.inv-revenue,.inv-roadmap,.inv-ask,.benefits-hero{padding-left:2rem;padding-right:2rem;}
+  .hero-right{display:none;}
+  .why-grid,.menu-preview-grid,.test-grid,.values-grid,.team-grid,.ing-grid,.mkt-numbers,.rev-cards,.partner-grid{grid-template-columns:repeat(2,1fr);}
+  .solution-grid,.diff-grid,.goal-grid,.mkt-grid,.community-grid,.benefits-intro-grid,.scan-grid,.ps-grid,.use-of-funds,.comp-row{grid-template-columns:1fr;}
+  .menu-items{grid-template-columns:1fr 1fr;}
+  footer{grid-template-columns:1fr;gap:1.5rem;}
+  .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+@media(max-width:600px){
+  nav ul{display:none;}
+  .why-grid,.menu-preview-grid,.test-grid,.values-grid,.team-grid,.ing-grid,.mkt-numbers,.rev-cards,.partner-grid,.menu-items{grid-template-columns:1fr;}
+  .use-of-funds{grid-template-columns:1fr;}
+  .comp-row{grid-template-columns:2fr 1fr 1fr;}
+  .comp-row > *:nth-child(4),.comp-row > *:nth-child(5){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">Rep<span>Fuel</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+    <li><a onclick="showPage('benefits')" id="nav-benefits">Benefits</a></li>
+    <li><a onclick="showPage('culture')" id="nav-culture">Culture</a></li>
+    <li><a onclick="showPage('investor')" id="nav-investor">Investors</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('investor')">Pitch Deck</button>
+</nav>
+
+<!-- ══════════════════════════════════
+     PAGE 1: HOME
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span></span>Now Open in Bengaluru · Koramangala</div>
+      <h1>FUEL<br>EVERY<br><span class="accent">REP.</span></h1>
+      <p class="hero-sub">Bengaluru's first <strong>performance nutrition bar</strong> — built for gym-goers, runners, and grinders. Pre-workout shots, post-workout shakes & everyday drinks, powered by real ingredients.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('menu')">See the Menu</button>
+        <button class="btn-ghost" onclick="showPage('benefits')">Why RepFuel?</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card"><div class="stat-num">1,200+</div><div class="stat-label">Gyms in Bengaluru</div></div>
+      <div class="stat-card"><div class="stat-num">₹2,800Cr</div><div class="stat-label">India Juice Market</div></div>
+      <div class="stat-card"><div class="stat-num">28%</div><div class="stat-label">Annual Growth Rate</div></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">PRE-WORKOUT SHOTS</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">POST-WORKOUT SHAKES</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">PROTEIN SMOOTHIES</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">COLD BREW COFFEE</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">ELECTROLYTE DRINKS</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">FRESH FRUIT JUICES</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">SMOOTHIE BOWLS</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">PRE-WORKOUT SHOTS</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">POST-WORKOUT SHAKES</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">PROTEIN SMOOTHIES</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">COLD BREW COFFEE</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">ELECTROLYTE DRINKS</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">FRESH FRUIT JUICES</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">SMOOTHIE BOWLS</span><span class="marquee-item marquee-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- WHY REPFUEL -->
+  <section class="why">
+    <div class="section-tag">Why RepFuel</div>
+    <h2 class="section-title">NOT JUST A JUICE SHOP.<br><span class="accent">YOUR NUTRITION PARTNER.</span></h2>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>Goal-Based Nutrition</h3>
+        <p>Every drink is designed around a purpose — fat loss, muscle gain, energy boost, or recovery. You tell us your goal, we build your shake.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔢</div>
+        <h3>Full Macro Transparency</h3>
+        <p>Every cup ships with a QR code — scan it to see exact protein, carbs, calories, and fat. No guesswork. No hidden sugar.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌾</div>
+        <h3>Karnataka Farm-to-Glass</h3>
+        <p>We source directly from Karnataka farmers. Fresh, seasonal, traceable. You know where your food comes from.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📱</div>
+        <h3>AI Shake Recommender</h3>
+        <p>Our in-store "Scan & Blend" tablet analyses your fitness goal and recommends the exact shake for you. No other juice bar in India does this.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏋️</div>
+        <h3>Gym-Embedded Kiosks</h3>
+        <p>Find us inside your gym, not just near it. We've partnered with gyms across Bengaluru so your post-workout shake is steps away.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📅</div>
+        <h3>Transformation Subscriptions</h3>
+        <p>₹2,999/month — a daily shake plan designed around your 30-day transformation goal. Accountability in a cup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MENU PREVIEW -->
+  <section class="menu-preview">
+    <div class="section-tag">Fan Favourites</div>
+    <h2 class="section-title">WHAT'S IN THE <span class="accent">CUP?</span></h2>
+    <div class="menu-preview-grid reveal">
+      <div class="menu-prev-card" onclick="showPage('menu')">
+        <div class="menu-prev-top">
+          <div class="menu-prev-emoji">⚡</div>
+          <div class="menu-prev-tag">Pre-Workout</div>
+          <h4>The Beast Mode</h4>
+        </div>
+        <div class="menu-prev-bottom">
+          <div class="menu-price">₹179</div>
+          <div class="menu-kcal">85 KCAL</div>
+        </div>
+      </div>
+      <div class="menu-prev-card" onclick="showPage('menu')">
+        <div class="menu-prev-top">
+          <div class="menu-prev-emoji">💪</div>
+          <div class="menu-prev-tag">Post-Workout</div>
+          <h4>Muscle Rebuild</h4>
+        </div>
+        <div class="menu-prev-bottom">
+          <div class="menu-price">₹249</div>
+          <div class="menu-kcal">32G PROTEIN</div>
+        </div>
+      </div>
+      <div class="menu-prev-card" onclick="showPage('menu')">
+        <div class="menu-prev-top">
+          <div class="menu-prev-emoji">🥑</div>
+          <div class="menu-prev-tag">Fat Loss</div>
+          <h4>The Shredder</h4>
+        </div>
+        <div class="menu-prev-bottom">
+          <div class="menu-price">₹219</div>
+          <div class="menu-kcal">LOW CARB</div>
+        </div>
+      </div>
+      <div class="menu-prev-card" onclick="showPage('menu')">
+        <div class="menu-prev-top">
+          <div class="menu-prev-emoji">☕</div>
+          <div class="menu-prev-tag">Cold Brew</div>
+          <h4>Nitro Protein</h4>
+        </div>
+        <div class="menu-prev-bottom">
+          <div class="menu-price">₹199</div>
+          <div class="menu-kcal">20G PROTEIN</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-cta-wrap reveal">
+      <button class="btn-primary" onclick="showPage('menu')">View Full Menu</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-tag">Community</div>
+    <h2 class="section-title">WHAT THE <span class="accent">GRINDERS</span> SAY.</h2>
+    <div class="test-grid reveal">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <blockquote>"First time a juice bar actually understands what I need post leg day. The Muscle Rebuild shake is legitimately better than my protein powder."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">A</div>
+          <div><div class="test-name">Arjun M.</div><div class="test-role">Powerlifter · Koramangala</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <blockquote>"The QR code macro thing is genius. I track everything on MyFitnessPal and RepFuel is the only place where I can log what I drink in seconds."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">P</div>
+          <div><div class="test-name">Priya S.</div><div class="test-role">Marathon Runner · HSR Layout</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <blockquote>"Subscription plan is worth every rupee. I've hit my 30-day cut goal and my gym partner asked what changed. The answer was RepFuel."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar">R</div>
+          <div><div class="test-name">Rohan K.</div><div class="test-role">CrossFit athlete · Indiranagar</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">Rep<span>Fuel</span></div>
+      <p>Bengaluru's performance nutrition bar. Fuelling the city's grinders, runners, and gym-goers one rep at a time.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('menu')">Menu</a></li>
+        <li><a onclick="showPage('benefits')">Benefits</a></li>
+        <li><a onclick="showPage('culture')">Culture</a></li>
+        <li><a onclick="showPage('investor')">Investors</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Contact</h5>
+      <ul>
+        <li><a>hello@repfuel.in</a></li>
+        <li><a>Koramangala, Bengaluru</a></li>
+        <li><a>@repfuel.blr</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 RepFuel · Bengaluru, India</span>
+      <span>Built on <span>Real Ingredients</span> · Powered by <span>Real Goals</span></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 2: MENU
+══════════════════════════════════ -->
+<div class="page" id="page-menu">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="section-tag">Full Menu</div>
+    <h1 class="section-title">EVERY CUP.<br>EVERY <span class="accent">GOAL.</span></h1>
+    <p>Scan the QR on your cup to see exact macros. All drinks made fresh. No concentrates. No artificial sweeteners.</p>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-section-title">⚡ Pre-Workout Shots & Drinks</div>
+    <div class="menu-section-sub">Engineered to peak your performance 20–40 min before training.</div>
+    <div class="menu-items reveal">
+      <div class="menu-item">
+        <span class="bestseller">Bestseller</span>
+        <div class="item-header"><div class="item-name">The Beast Mode</div><div class="item-price">₹179</div></div>
+        <div class="item-desc">Beetroot + ginger + black pepper + caffeine shot. Natural nitric oxide boost. Hits harder than a pre-workout supplement.</div>
+        <div class="item-macros"><span class="macro-pill">85 Kcal</span><span class="macro-pill">2G Protein</span><span class="macro-pill">Natural Caffeine</span><span class="macro-pill">0G Sugar Added</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Green Ignite</div><div class="item-price">₹159</div></div>
+        <div class="item-desc">Spinach + apple + lemon + ginger + matcha. Slow-release energy. Perfect for endurance athletes and runners.</div>
+        <div class="item-macros"><span class="macro-pill">95 Kcal</span><span class="macro-pill">3G Protein</span><span class="macro-pill">Matcha</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Citrus Surge</div><div class="item-price">₹149</div></div>
+        <div class="item-desc">Orange + lemon + pink salt + coconut water. Natural electrolytes. Hydration-first pre-session drink.</div>
+        <div class="item-macros"><span class="macro-pill">110 Kcal</span><span class="macro-pill">Electrolytes</span><span class="macro-pill">Vitamin C</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-section-title">💪 Post-Workout Recovery Shakes</div>
+    <div class="menu-section-sub">The anabolic window is real. We close it for you.</div>
+    <div class="menu-items reveal">
+      <div class="menu-item">
+        <span class="bestseller">Top Pick</span>
+        <div class="item-header"><div class="item-name">Muscle Rebuild</div><div class="item-price">₹249</div></div>
+        <div class="item-desc">Banana + whey protein + oats + peanut butter + milk. 32G protein. The gold standard post-workout shake.</div>
+        <div class="item-macros"><span class="macro-pill">420 Kcal</span><span class="macro-pill">32G Protein</span><span class="macro-pill">48G Carbs</span><span class="macro-pill">12G Fat</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Lean Recovery</div><div class="item-price">₹229</div></div>
+        <div class="item-desc">Whey + almond milk + blueberry + chia. Lower carb, higher antioxidants. Ideal for fat-loss phases.</div>
+        <div class="item-macros"><span class="macro-pill">290 Kcal</span><span class="macro-pill">28G Protein</span><span class="macro-pill">22G Carbs</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">The Gainz Bowl</div><div class="item-price">₹289</div></div>
+        <div class="item-desc">Açaí smoothie bowl — banana, whey, granola, pumpkin seeds, honey. Eat your macros. A full post-workout meal.</div>
+        <div class="item-macros"><span class="macro-pill">520 Kcal</span><span class="macro-pill">30G Protein</span><span class="macro-pill">High Fibre</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-section-sub" style="padding-top:0;"></div>
+    <div class="menu-section-title">🔥 Fat Loss Specials</div>
+    <div class="menu-section-sub">Designed to keep you full, keep you fuelled, and keep the deficit going.</div>
+    <div class="menu-items reveal">
+      <div class="menu-item">
+        <span class="bestseller">Popular</span>
+        <div class="item-header"><div class="item-name">The Shredder</div><div class="item-price">₹219</div></div>
+        <div class="item-desc">Avocado + spinach + cucumber + lemon + plant protein. Keto-friendly. Zero fruit sugar. Maximum satiety.</div>
+        <div class="item-macros"><span class="macro-pill">195 Kcal</span><span class="macro-pill">18G Protein</span><span class="macro-pill">Low Carb</span><span class="macro-pill">Keto</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Detox Reset</div><div class="item-price">₹189</div></div>
+        <div class="item-desc">Cold-pressed amla + turmeric + ginger + pepper. Gut health, inflammation reduction, liver detox. Start your day right.</div>
+        <div class="item-macros"><span class="macro-pill">60 Kcal</span><span class="macro-pill">Anti-Inflammatory</span><span class="macro-pill">Gut Health</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Collagen Glow</div><div class="item-price">₹259</div></div>
+        <div class="item-desc">Marine collagen + strawberry + rose water + chia. Trending in fitness communities. Skin + joints + recovery.</div>
+        <div class="item-macros"><span class="macro-pill">140 Kcal</span><span class="macro-pill">Collagen</span><span class="macro-pill">Omega-3</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-section-title">☕ Coffee & Everyday Drinks</div>
+    <div class="menu-section-sub">For the WFH crowd, the non-gym-goer, and the cheat-day drinker.</div>
+    <div class="menu-items reveal">
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Nitro Protein Cold Brew</div><div class="item-price">₹199</div></div>
+        <div class="item-desc">Cold brew coffee + oat milk + 20G whey. Tastes like dessert. Hits like a meal. The crossover drink.</div>
+        <div class="item-macros"><span class="macro-pill">210 Kcal</span><span class="macro-pill">20G Protein</span><span class="macro-pill">Caffeine</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Seasonal Fresh Juice</div><div class="item-price">₹129</div></div>
+        <div class="item-desc">Whatever Karnataka's farms deliver today — watermelon, mosambi, sugarcane, or pineapple. Farm-to-glass. Always fresh.</div>
+        <div class="item-macros"><span class="macro-pill">Seasonal</span><span class="macro-pill">No Concentrate</span><span class="macro-pill">Karnataka Sourced</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-header"><div class="item-name">Cheat-Day Shake</div><div class="item-price">₹229</div></div>
+        <div class="item-desc">Natural peanut butter + banana + cacao + oat milk + protein. Tastes like dessert. Still has 28G protein. Guilt optional.</div>
+        <div class="item-macros"><span class="macro-pill">380 Kcal</span><span class="macro-pill">28G Protein</span><span class="macro-pill">Clean Indulgence</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">Rep<span>Fuel</span></div>
+      <p>Every cup. Every goal. Bengaluru's performance nutrition bar.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('benefits')">Benefits</a></li>
+        <li><a onclick="showPage('culture')">Culture</a></li>
+        <li><a onclick="showPage('investor')">Investors</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Visit Us</h5>
+      <ul>
+        <li><a>Koramangala, Bengaluru</a></li>
+        <li><a>hello@repfuel.in</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 RepFuel · Bengaluru, India</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 3: BENEFITS / MARKETING
+══════════════════════════════════ -->
+<div class="page" id="page-benefits">
+  <section class="benefits-hero">
+    <div class="benefits-hero-bg"></div>
+    <div class="benefits-intro-grid">
+      <div class="benefits-intro-text reveal">
+        <div class="section-tag">The Science</div>
+        <h1 class="section-title">DRINK WITH<br><span class="accent">PURPOSE.</span></h1>
+        <p>RepFuel isn't guesswork. Every drink is designed around exercise physiology, ingredient synergies, and real nutrition science — backed by what the fitness community in Bengaluru actually needs.</p>
+      </div>
+      <div class="science-pills reveal">
+        <div class="sci-pill">
+          <div class="sci-icon">🔬</div>
+          <div><h4>Nutritionist-Validated Menu</h4><p>Every recipe reviewed by certified sports nutritionists. No ingredient is in the cup by accident.</p></div>
+        </div>
+        <div class="sci-pill">
+          <div class="sci-icon">📊</div>
+          <div><h4>QR Macro Tracking</h4><p>Scan any cup for full macro breakdown. Works natively with MyFitnessPal and Cronometer.</p></div>
+        </div>
+        <div class="sci-pill">
+          <div class="sci-icon">🌱</div>
+          <div><h4>Zero Artificial Sweeteners</h4><p>No sucralose. No maltodextrin. No artificial colours. Real food, real results.</p></div>
+        </div>
+        <div class="sci-pill">
+          <div class="sci-icon">⏱️</div>
+          <div><h4>Timing-Optimised</h4><p>Pre-workout drinks hit peak 20–40 min before. Post-workout shakes close the anabolic window. We obsess over timing so you don't have to.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOAL MATRIX -->
+  <section class="goal-matrix">
+    <div class="section-tag">Goal Matrix</div>
+    <h2 class="section-title">WHAT'S YOUR <span class="accent">GOAL?</span></h2>
+    <div class="goal-grid reveal">
+      <div class="goal-card">
+        <div class="goal-top">
+          <div class="goal-emoji">🔥</div>
+          <h3>Fat Loss & Shredding</h3>
+          <p class="goal-desc">Low-carb, high-protein options. Designed to keep you in a deficit without losing muscle. High fibre = high satiety.</p>
+        </div>
+        <div class="goal-drinks">
+          <p>Your drinks</p>
+          <span class="drink-tag">The Shredder</span>
+          <span class="drink-tag">Detox Reset</span>
+          <span class="drink-tag">Green Ignite</span>
+          <span class="drink-tag">Lean Recovery</span>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top">
+          <div class="goal-emoji">💪</div>
+          <h3>Muscle Gain & Bulk</h3>
+          <p class="goal-desc">High-protein, high-calorie blends with complex carbs. Designed to fuel muscle protein synthesis post-training.</p>
+        </div>
+        <div class="goal-drinks">
+          <p>Your drinks</p>
+          <span class="drink-tag">Muscle Rebuild</span>
+          <span class="drink-tag">The Gainz Bowl</span>
+          <span class="drink-tag">Cheat-Day Shake</span>
+          <span class="drink-tag">Nitro Cold Brew</span>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top">
+          <div class="goal-emoji">🏃</div>
+          <h3>Endurance & Performance</h3>
+          <p class="goal-desc">Electrolyte-rich, glycogen-focused drinks for runners, cyclists, and endurance athletes who need sustained energy.</p>
+        </div>
+        <div class="goal-drinks">
+          <p>Your drinks</p>
+          <span class="drink-tag">Citrus Surge</span>
+          <span class="drink-tag">Beast Mode</span>
+          <span class="drink-tag">Green Ignite</span>
+          <span class="drink-tag">Seasonal Juice</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS -->
+  <section class="ingredients">
+    <div class="section-tag">Ingredients</div>
+    <h2 class="section-title">WHAT GOES <span class="accent">IN THE CUP.</span></h2>
+    <div class="ing-grid reveal">
+      <div class="ing-card">
+        <div class="ing-emoji">🫐</div>
+        <h4>Beetroot</h4>
+        <p>Increases nitric oxide production, improving blood flow and oxygen delivery to muscles during training.</p>
+        <span class="ing-benefit">+Performance</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🍌</div>
+        <h4>Banana</h4>
+        <p>Fast-digesting carbs for glycogen replenishment. Natural potassium prevents post-workout cramping.</p>
+        <span class="ing-benefit">+Recovery</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🥥</div>
+        <h4>Coconut Water</h4>
+        <p>Nature's electrolyte drink. Sodium, potassium, magnesium — all the minerals you sweat out.</p>
+        <span class="ing-benefit">+Hydration</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🍵</div>
+        <h4>Matcha</h4>
+        <p>Slow-release caffeine + L-theanine. Calm focus, no jitters. Better than coffee for sustained energy.</p>
+        <span class="ing-benefit">+Focus</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🫚</div>
+        <h4>Chia Seeds</h4>
+        <p>Omega-3, fibre, protein. Slows glucose absorption — keeps you fuller for longer in a deficit.</p>
+        <span class="ing-benefit">+Satiety</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🟡</div>
+        <h4>Turmeric</h4>
+        <p>Curcumin reduces exercise-induced inflammation and speeds up muscle repair. Ancient wisdom, modern proof.</p>
+        <span class="ing-benefit">+Inflammation</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🥜</div>
+        <h4>Peanut Butter</h4>
+        <p>Natural fats + protein. Keeps testosterone levels healthy during a cut. Essential for any bulk shake.</p>
+        <span class="ing-benefit">+Hormones</span>
+      </div>
+      <div class="ing-card">
+        <div class="ing-emoji">🟢</div>
+        <h4>Amla</h4>
+        <p>Highest natural Vitamin C source. Immunity, collagen synthesis, antioxidant powerhouse. Karnataka grown.</p>
+        <span class="ing-benefit">+Immunity</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAN & BLEND -->
+  <section class="scan-blend">
+    <div class="section-tag">Tech Feature</div>
+    <h2 class="section-title">SCAN & <span class="accent">BLEND.</span></h2>
+    <div class="scan-grid">
+      <div class="scan-text reveal">
+        <h2>Your AI <span class="accent">Nutrition Advisor</span> — at the counter.</h2>
+        <p>Walk in, tell us your goal, and our Scan & Blend tablet builds the perfect shake for you. No fitness knowledge required. No confusing menus.</p>
+        <div class="scan-steps">
+          <div class="scan-step"><div class="step-num">01</div><div class="step-text"><h4>Enter Your Goal</h4><p>Fat loss, muscle gain, energy, or recovery — pick your target.</p></div></div>
+          <div class="scan-step"><div class="step-num">02</div><div class="step-text"><h4>Input Your Stats</h4><p>Weight, activity level, dietary preference (vegan, whey, etc.)</p></div></div>
+          <div class="scan-step"><div class="step-num">03</div><div class="step-text"><h4>Get Your Shake</h4><p>AI recommends your perfect drink with full macro breakdown instantly.</p></div></div>
+          <div class="scan-step"><div class="step-num">04</div><div class="step-text"><h4>Track It</h4><p>QR code on cup — one scan logs it to your fitness app.</p></div></div>
+        </div>
+      </div>
+      <div class="scan-visual reveal">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-app-header">SCAN & BLEND</div>
+          <div class="phone-goal-select">
+            <p>My Goal Today</p>
+            <span class="phone-btn">🔥 Fat Loss</span>
+            <span class="phone-btn selected">💪 Muscle Gain</span>
+            <span class="phone-btn">🏃 Endurance</span>
+          </div>
+          <div class="phone-result">
+            <div class="phone-result-label">✦ Recommended Shake</div>
+            <div class="phone-result-shake">Muscle Rebuild</div>
+            <div class="phone-result-macros">420 kcal · 32G protein · 48G carbs · 12G fat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING STRATEGY -->
+  <section class="marketing-strategy">
+    <div class="section-tag">Our Reach</div>
+    <h2 class="section-title">HOW WE <span class="accent">SPREAD.</span></h2>
+    <div class="mkt-grid reveal">
+      <div class="mkt-card">
+        <div class="mkt-card-icon">🏋️</div>
+        <div>
+          <h3>Gym Partnerships</h3>
+          <p>Embedded kiosks inside partner gyms in Koramangala, HSR, Indiranagar. Revenue-share model. Captive audience of 500–2,000 gym-goers per location.</p>
+          <span class="mkt-tag">Distribution</span>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-card-icon">📲</div>
+        <div>
+          <h3>Micro-Influencer Network</h3>
+          <p>Partnerships with 20–50 Bengaluru fitness influencers (10K–100K followers). Authentic, community-first. First week free shake offer for their audience.</p>
+          <span class="mkt-tag">Awareness</span>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-card-icon">🎮</div>
+        <div>
+          <h3>Rep Points Loyalty</h3>
+          <p>Every purchase earns "Rep Points". Hit milestones → free shakes, branded merch, exclusive early menu access. Fitness-native loyalty program.</p>
+          <span class="mkt-tag">Retention</span>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-card-icon">🏢</div>
+        <div>
+          <h3>Corporate Wellness Tie-Ups</h3>
+          <p>Pitch to tech parks in Whitefield, Electronic City. Offer subscription wellness plans to HR teams. Bengaluru's IT crowd is health-obsessed.</p>
+          <span class="mkt-tag">B2B Revenue</span>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-card-icon">🛵</div>
+        <div>
+          <h3>Quick Commerce Dark Store</h3>
+          <p>Parallel Swiggy, Zomato, Zepto channel. Same kitchen, double the reach. Targets WFH crowd and home-workout athletes who can't walk in.</p>
+          <span class="mkt-tag">Delivery</span>
+        </div>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-card-icon">🏆</div>
+        <div>
+          <h3>Event Sponsorships</h3>
+          <p>Sponsor Bengaluru running events (TCS 10K, BRun), fitness expos, CrossFit competitions. Brand presence where our exact customer already is.</p>
+          <span class="mkt-tag">Events</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">Rep<span>Fuel</span></div>
+      <p>Drink with purpose. Bengaluru's performance nutrition bar.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('menu')">Menu</a></li>
+        <li><a onclick="showPage('culture')">Culture</a></li>
+        <li><a onclick="showPage('investor')">Investors</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Contact</h5>
+      <ul><li><a>hello@repfuel.in</a></li><li><a>Koramangala, Bengaluru</a></li></ul>
+    </div>
+    <div class="footer-bottom"><span>© 2024 RepFuel</span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 4: CULTURE / ABOUT
+══════════════════════════════════ -->
+<div class="page" id="page-culture">
+  <section class="culture-hero">
+    <div class="culture-hero-bg"></div>
+    <div class="culture-hero-content reveal">
+      <div class="section-tag">Our Culture</div>
+      <h1>MORE THAN<br>A <span class="accent">JUICE SHOP.</span></h1>
+      <p>RepFuel is a movement built by gym-goers, for gym-goers. We believe that the grind deserves real fuel — not sugar water dressed up as healthy.</p>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="manifesto-inner">
+      <h2>THE REPFUEL MANIFESTO</h2>
+      <div class="manifesto-divider"></div>
+      <div class="manifesto-text">
+        <p>We started RepFuel because we were tired of walking out of a gym and having <strong>nowhere honest to go.</strong></p>
+        <p>Tired of sugar-loaded "health" juices. Tired of expensive protein supplements you can't trust. Tired of chains that put fitness on their logo but don't understand what fitness people actually need.</p>
+        <p>RepFuel is for the person who <strong>tracks their macros.</strong> For the one who's up at 6AM before work. For the runner who just finished 15K and needs real recovery. For the person who cares what goes into their body.</p>
+        <p>We obsess over ingredients so you can obsess over your goals. <strong>Every rep deserves real fuel.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="section-tag">What We Stand For</div>
+    <h2 class="section-title">OUR <span class="accent">VALUES.</span></h2>
+    <div class="values-grid reveal">
+      <div class="value-card">
+        <div class="value-symbol">T</div>
+        <h3>Transparency</h3>
+        <p>We put macros on every cup. We name our farmers. We don't hide behind "proprietary blends" or vague ingredient lists. What you see is what you drink.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-symbol">P</div>
+        <h3>Performance</h3>
+        <p>Every drink earns its place on the menu. If it doesn't improve your workout, recovery, or daily performance — it doesn't exist here.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-symbol">C</div>
+        <h3>Community</h3>
+        <p>We're embedded in the Bengaluru fitness ecosystem — not a chain looking down at it. We sponsor local events, partner with local gyms, support local athletes.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-symbol">A</div>
+        <h3>Authenticity</h3>
+        <p>No marketing fluff. No "superfood" buzzwords without science. No models who've never stepped in a gym. Real people. Real goals. Real drinks.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-symbol">S</div>
+        <h3>Sustainability</h3>
+        <p>Karnataka-sourced ingredients. Zero single-use plastic cups. Compostable packaging. We believe your fitness goals and the planet's health are not in conflict.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-symbol">I</div>
+        <h3>Inclusivity</h3>
+        <p>You don't need to be a competitive athlete to deserve real nutrition. Whether you walk 10K or lift 100KG, RepFuel is built for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team">
+    <div class="section-tag">The Crew</div>
+    <h2 class="section-title">BUILT BY <span class="accent">GRINDERS.</span></h2>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-avatar">K</div>
+        <h3>Kunal</h3>
+        <div class="team-role">Founder & CEO</div>
+        <p>Built RepFuel out of frustration with what Bengaluru's fitness community deserves but doesn't have. Gym-goer first. Entrepreneur second.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">N</div>
+        <h3>Nutritionist Partner</h3>
+        <div class="team-role">Head of Menu Science</div>
+        <p>Certified Sports Nutritionist with 8+ years working with elite athletes. Validates every recipe on the menu for efficacy and safety.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">S</div>
+        <h3>Operations Lead</h3>
+        <div class="team-role">Supply Chain & Sourcing</div>
+        <p>F&B veteran with 5+ years in Bengaluru's restaurant and cloud kitchen ecosystem. Manages our Karnataka farm sourcing network.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community">
+    <div class="section-tag">Our Reach</div>
+    <h2 class="section-title">THE <span class="accent">REPFUEL</span> COMMUNITY.</h2>
+    <div class="community-grid">
+      <div class="community-text reveal">
+        <p>RepFuel isn't just a bar — it's a community. We're building Bengaluru's largest fitness nutrition community, one rep, one shake, one conversation at a time.</p>
+        <p>We sponsor local running events, partner with gym communities, run monthly fitness challenges with prizes, and host nutrition Q&A sessions with our in-house nutritionist.</p>
+        <p>Our Rep Points loyalty system means every purchase builds toward something. Hit your streak — hit your shake. We celebrate your milestones because your goals are ours too.</p>
+        <button class="btn-primary" onclick="showPage('menu')">Start Your Journey</button>
+      </div>
+      <div class="community-stats reveal">
+        <div class="comm-stat"><div class="comm-num">15+</div><div class="comm-label">Gym Partners</div></div>
+        <div class="comm-stat"><div class="comm-num">5,000+</div><div class="comm-label">Monthly Customers (Target Y1)</div></div>
+        <div class="comm-stat"><div class="comm-num">100+</div><div class="comm-label">Subscription Members</div></div>
+        <div class="comm-stat"><div class="comm-num">4</div><div class="comm-label">Bengaluru Locations (18mo)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GYM PARTNER PROGRAM -->
+  <section class="gym-partner">
+    <div class="section-tag">Partner With Us</div>
+    <h2 class="section-title">GYM OWNERS — <span class="accent">LET'S TALK.</span></h2>
+    <p style="color:var(--muted2);margin-top:1rem;max-width:560px;line-height:1.7;">We're looking for gym and fitness studio partners across Bengaluru. Get a RepFuel kiosk inside your gym — zero setup cost for you, revenue share for your community.</p>
+    <div class="partner-grid reveal" style="margin-top:2.5rem;">
+      <div class="partner-card">
+        <div class="partner-icon">💰</div>
+        <h4>Revenue Share</h4>
+        <p>You earn a percentage of every shake sold in your gym. Your members get better nutrition. Everyone wins.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">🔧</div>
+        <h4>Zero Setup Cost</h4>
+        <p>We handle the kiosk, equipment, branding, staffing, and sourcing. You just provide the space.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">📈</div>
+        <h4>Member Retention</h4>
+        <p>Members who see results stay longer. RepFuel helps your community get more from every session.</p>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <a href="mailto:partner@repfuel.in" class="btn-primary">Become a Partner</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">Rep<span>Fuel</span></div>
+      <p>Built by grinders. For grinders. Bengaluru's performance nutrition bar.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('menu')">Menu</a></li>
+        <li><a onclick="showPage('benefits')">Benefits</a></li>
+        <li><a onclick="showPage('investor')">Investors</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Contact</h5>
+      <ul><li><a>hello@repfuel.in</a></li><li><a>partner@repfuel.in</a></li><li><a>Koramangala, Bengaluru</a></li></ul>
+    </div>
+    <div class="footer-bottom"><span>© 2024 RepFuel</span><span>Built on <span>Real Ingredients</span></span></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 5: INVESTOR
+══════════════════════════════════ -->
+<div class="page" id="page-investor">
+  <section class="inv-hero">
+    <div class="inv-hero-bg"></div>
+    <div class="inv-hero-content">
+      <div class="section-tag">Investor Deck · Seed Round 2024</div>
+      <h1 class="section-title">THE FUTURE<br>OF FITNESS<br><span class="accent">NUTRITION</span><br>IS HERE.</h1>
+      <p>RepFuel is Bengaluru's performance-first nutrition bar. We're raising our seed round to fuel the city — then the country.</p>
+    </div>
+  </section>
+
+  <!-- PROBLEM / SOLUTION -->
+  <section class="inv-ps">
+    <div class="section-tag">The Gap</div>
+    <h2 class="section-title">THE PROBLEM. <span class="accent">OUR ANSWER.</span></h2>
+    <div class="ps-grid reveal">
+      <div class="ps-block">
+        <h3 class="prob">❌ The Problem</h3>
+        <div class="ps-list">
+          <div class="ps-item"><span class="ps-dot red"></span>Bengaluru has 1,200+ gyms but zero performance-first nutrition bars</div>
+          <div class="ps-item"><span class="ps-dot red"></span>Existing juice chains (Drunken Monkey, Joost) are generic — not fitness-specific</div>
+          <div class="ps-item"><span class="ps-dot red"></span>Protein supplements are expensive, unverified, hard to prepare on-the-go</div>
+          <div class="ps-item"><span class="ps-dot red"></span>No brand offers macro transparency, goal-based customisation, or gym-embedded convenience</div>
+          <div class="ps-item"><span class="ps-dot red"></span>The ₹5,000–₹15,000/month fitness consumer has no trusted post-workout nutrition destination</div>
+        </div>
+      </div>
+      <div class="ps-block">
+        <h3 class="sol">✅ RepFuel's Answer</h3>
+        <div class="ps-list">
+          <div class="ps-item"><span class="ps-dot green"></span>Performance-first bar with pre/post-workout drinks designed by sports nutritionists</div>
+          <div class="ps-item"><span class="ps-dot green"></span>Gym-embedded kiosks — we go to the customer, not the other way around</div>
+          <div class="ps-item"><span class="ps-dot green"></span>Full macro transparency via QR codes on every cup</div>
+          <div class="ps-item"><span class="ps-dot green"></span>AI-powered Scan & Blend recommendation system — first of its kind in Indian F&B</div>
+          <div class="ps-item"><span class="ps-dot green"></span>Karnataka farm-to-glass sourcing — premium story, lower COGS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET -->
+  <section class="inv-market">
+    <div class="section-tag">Market Opportunity</div>
+    <h2 class="section-title">A MARKET THAT'S <span class="accent">HUNGRY.</span></h2>
+    <div class="mkt-numbers reveal">
+      <div class="mkt-box"><div class="mkt-big">₹2,800Cr</div><div class="mkt-sm">India Juice & Smoothie Market 2024</div></div>
+      <div class="mkt-box"><div class="mkt-big">28%</div><div class="mkt-sm">CAGR 2024–2029</div></div>
+      <div class="mkt-box"><div class="mkt-big">1,200+</div><div class="mkt-sm">Gyms in Bengaluru</div></div>
+      <div class="mkt-box"><div class="mkt-big">80,000+</div><div class="mkt-sm">Active Gym-goers in 3km Radius</div></div>
+    </div>
+  </section>
+
+  <!-- COMPETITION -->
+  <section class="competition">
+    <div class="section-tag">Competitive Landscape</div>
+    <h2 class="section-title">WHERE WE <span class="accent">WIN.</span></h2>
+    <div class="comp-table reveal">
+      <div class="comp-row comp-header">
+        <div>Brand</div><div>Fitness-First</div><div>Macro QR</div><div>Gym Kiosks</div><div>AI Reco</div>
+      </div>
+      <div class="comp-row us">
+        <div class="comp-name us-name">⚡ RepFuel</div>
+        <div class="comp-yes">✦ Yes</div>
+        <div class="comp-yes">✦ Yes</div>
+        <div class="comp-yes">✦ Yes</div>
+        <div class="comp-yes">✦ Yes</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Drunken Monkey</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Joost</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Smoodies (D2C)</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+        <div class="comp-no">✗ No</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE MODEL -->
+  <section class="inv-revenue">
+    <div class="section-tag">Business Model</div>
+    <h2 class="section-title">THREE WAYS <span class="accent">WE MAKE MONEY.</span></h2>
+    <div class="rev-cards reveal">
+      <div class="rev-c">
+        <div class="icon">🥤</div>
+        <h3>Walk-In & Kiosk Sales</h3>
+        <p>Direct retail from flagship store + gym-embedded kiosks. Avg ticket ₹180–₹350. High repeat purchase frequency.</p>
+        <div class="margin">60–65%</div>
+        <div class="margin-label">Gross Margin</div>
+      </div>
+      <div class="rev-c">
+        <div class="icon">📅</div>
+        <h3>Transformation Subscriptions</h3>
+        <p>₹2,999/month 30-day shake plans. Predictable MRR. High stickiness — customers track goals with us.</p>
+        <div class="margin">70%+</div>
+        <div class="margin-label">Gross Margin</div>
+      </div>
+      <div class="rev-c">
+        <div class="icon">🛵</div>
+        <h3>Quick Commerce Delivery</h3>
+        <p>Swiggy, Zomato, Zepto channel. Same kitchen, expanded reach. Targets WFH and home-gym crowd.</p>
+        <div class="margin">45–50%</div>
+        <div class="margin-label">Gross Margin</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="inv-roadmap">
+    <div class="section-tag">Go-to-Market</div>
+    <h2 class="section-title">FROM <span class="accent">KIOSK</span> TO CITY.</h2>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-phase">Month 1–3 · Phase 1</div>
+        <h3>Pilot Launch · Koramangala</h3>
+        <ul>
+          <li>150–200 sq ft kiosk, minimal capex</li>
+          <li>Partner with 2–3 gyms for embedded kiosks</li>
+          <li>Launch on Swiggy & Zomato</li>
+          <li>Instagram brand + micro-influencer campaign launch</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Month 4–8 · Phase 2</div>
+        <h3>Validate & Scale Features</h3>
+        <ul>
+          <li>Launch subscription plans — target 100 subscribers</li>
+          <li>Deploy Scan & Blend AI tablet</li>
+          <li>QR macro system on all cups</li>
+          <li>Corporate wellness pitch to 5 tech companies</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Month 9–18 · Phase 3</div>
+        <h3>Bengaluru Expansion</h3>
+        <ul>
+          <li>3 more outlets: Indiranagar, HSR Layout, Whitefield</li>
+          <li>Scale to 15+ gym kiosk partnerships</li>
+          <li>Target ₹1.2Cr monthly revenue run rate</li>
+          <li>Launch Rep Points app</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Year 2+ · Phase 4</div>
+        <h3>Multi-City & Private Label</h3>
+        <ul>
+          <li>Enter Mumbai, Hyderabad, Chennai</li>
+          <li>Launch private label supplement line</li>
+          <li>Franchise model for Tier-2 cities</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE ASK -->
+  <section class="inv-ask">
+    <div class="ask-inner">
+      <div class="section-tag">The Ask</div>
+      <h2 class="section-title">JOIN THE REP.</h2>
+      <div class="ask-amount">₹40 LAKH</div>
+      <div class="ask-equity">For 15% Equity · Seed Round · 2024</div>
+      <div class="use-of-funds reveal">
+        <div class="fund-box"><div class="fund-pct">45%</div><div class="fund-desc">Kiosk setup, equipment, interiors — first flagship + 2 gym kiosks</div></div>
+        <div class="fund-box"><div class="fund-pct">30%</div><div class="fund-desc">Inventory, farm sourcing network, 6-month working capital</div></div>
+        <div class="fund-box"><div class="fund-pct">25%</div><div class="fund-desc">Marketing, influencer campaigns, Scan & Blend tech build</div></div>
+      </div>
+      <button class="btn-primary" onclick="window.location.href='mailto:founder@repfuel.in'">Schedule a Meeting →</button>
+      <div class="contact-info">founder@repfuel.in · <a href="#">repfuel.in</a> · Koramangala, Bengaluru</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">Rep<span>Fuel</span></div>
+      <p>Bengaluru's performance nutrition bar. Fuelling India's fitness revolution.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('menu')">Menu</a></li>
+        <li><a onclick="showPage('benefits')">Benefits</a></li>
+        <li><a onclick="showPage('culture')">Culture</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Investor Contact</h5>
+      <ul><li><a>founder@repfuel.in</a></li><li><a>Koramangala, Bengaluru</a></li></ul>
+    </div>
+    <div class="footer-bottom"><span>© 2024 RepFuel · Seed Round Open</span></div>
+  </footer>
+</div>
+
+<script>
+function showPage(name) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  // Show target
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('nav-' + name)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Trigger reveal animations
+  setTimeout(initReveal, 100);
+}
+
+function initReveal() {
+  const reveals = document.querySelectorAll('.page.active .reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => { r.classList.remove('visible'); obs.observe(r); });
+}
+
+// Init on load
+initReveal();
+</script>
+</body>
+</html>
